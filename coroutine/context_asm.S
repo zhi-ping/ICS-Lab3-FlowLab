@@ -1,0 +1,31 @@
+.text
+
+.globl __ctx_save
+__ctx_save:
+mov     (%rsp),%rax
+mov	    %rax,(%rdi)
+mov     $0,%rax
+mov     %rbx,0x8(%rdi)
+mov     %rsp,0x10(%rdi)
+mov     %rbp,0x18(%rdi)
+mov     %r12,0x20(%rdi)
+mov     %r13,0x28(%rdi)
+mov     %r14,0x30(%rdi)
+mov     %r15,0x38(%rdi)
+ret
+.globl __ctx_restore
+__ctx_restore:
+mov     0x8(%rdi),%rbx
+mov     0x10(%rdi),%rsp
+mov     0x18(%rdi),%rbp
+mov     0x20(%rdi),%r12
+mov     0x28(%rdi),%r13
+mov     0x30(%rdi),%r14
+mov     0x38(%rdi),%r15
+mov     (%rdi),%rax
+mov     %rax,(%rsp)
+mov     %rsi,%rax
+ret
+#ifdef __ELF__
+.section .note.GNU-stack,"",@progbits
+#endif
